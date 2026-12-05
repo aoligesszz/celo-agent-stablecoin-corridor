@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/market",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/market.ts:onRequestGet"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

@@ -175,14 +175,55 @@ async function fetchCeloGasPriceWei(): Promise<bigint> {
   return 200_000_000_000n;
 }
 
+async function trySameOriginMarketApi(): Promise<{
+  fxRates?: Record<FiatCode, number>;
+  fxSource?: string;
+  fxUpdatedAt?: string;
+  stablecoinUsd?: { USDC: number; cUSD: number; USDT: number };
+  celoUsd?: number;
+  cryptoSource?: string;
+} | null> {
+  if (typeof window === 'undefined') return null;
+  try {
+    const res = (await fetchJsonWithTimeout('/api/market', undefined, 4000)) as {
+      fxRates?: Record<FiatCode, number>;
+      fxSource?: string;
+      fxUpdatedAt?: string;
+      stablecoinUsd?: { USDC: number; cUSD: number; USDT: number };
+      celoUsd?: number;
+      cryptoSource?: string;
+    };
+    if (res?.fxRates || res?.stablecoinUsd) return res;
+  } catch {
+    // Fall back to direct browser fetches
+  }
+  return null;
+}
+
 export async function fetchMarketSnapshot(forceRefresh = false): Promise<MarketSnapshot> {
   if (!forceRefresh && cachedSnapshot && Date.now() < cachedSnapshot.expiresAt) {
     return cachedSnapshot.data;
   }
 
+  const sameOrigin = await trySameOriginMarketApi();
+
   const [fx, crypto, gasPriceWei] = await Promise.all([
-    fetchFiatRates(),
-    fetchStablecoinPrices(),
+    sameOrigin?.fxRates
+      ? Promise.resolve({
+          rates: sameOrigin.fxRates,
+          source: sameOrigin.fxSource ?? 'open.er-api.com (Live Keyless FX)',
+          updatedAt: sameOrigin.fxUpdatedAt ?? new Date().toUTCString(),
+          isFallback: false,
+        })
+      : fetchFiatRates(),
+    sameOrigin?.stablecoinUsd
+      ? Promise.resolve({
+          stablecoinUsd: sameOrigin.stablecoinUsd,
+          celoUsd: sameOrigin.celoUsd ?? 0.05,
+          source: sameOrigin.cryptoSource ?? 'api.coingecko.com (Live Free API)',
+          isFallback: false,
+        })
+      : fetchStablecoinPrices(),
     fetchCeloGasPriceWei(),
   ]);
 

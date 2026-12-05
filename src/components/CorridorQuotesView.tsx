@@ -262,9 +262,9 @@ export function CorridorQuotesView({
       </section>
 
       {/* Recommended Cheapest Route Hero */}
-      <section className="rounded-2xl border-2 border-[#1A7F4B]/30 bg-gradient-to-br from-white via-white to-[#E9F9F0]/60 p-6 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2">
+      <section className="rounded-2xl border-2 border-[#1A7F4B]/30 bg-gradient-to-br from-white via-white to-[#E9F9F0]/60 p-5 shadow-sm">
+        <div className="grid gap-5 md:grid-cols-[1fr_290px] md:items-center">
+          <div className="min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#1A7F4B] px-3 py-1 text-xs font-bold text-white">
                 <Award className="h-3.5 w-3.5" />
@@ -288,7 +288,9 @@ export function CorridorQuotesView({
             </div>
 
             <h3 className="text-xl font-extrabold text-[#132318] sm:text-2xl">
-              {cheapest.stablecoin} ({cheapest.onChainSymbol}) Corridor
+              {cheapest.stablecoin === cheapest.onChainSymbol
+                ? `${cheapest.stablecoin} Corridor`
+                : `${cheapest.stablecoin} (${cheapest.onChainSymbol}) Corridor`}
             </h3>
             <p className="text-sm text-[#4A5D50]">{cheapest.provenanceSummary}</p>
 
@@ -307,7 +309,7 @@ export function CorridorQuotesView({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#1A7F4B]/20 bg-white p-4 text-right shadow-xs sm:min-w-[260px]">
+          <div className="rounded-2xl border border-[#1A7F4B]/20 bg-white p-4 text-right shadow-xs">
             <div className="text-xs font-semibold uppercase tracking-wide text-[#4A5D50]">
               Estimated Recipient Payout
             </div>
