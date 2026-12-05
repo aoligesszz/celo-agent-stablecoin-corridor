@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.wallet-key
+*.key
+*.pem
+.DS_Store
+*.log
+*.tsbuildinfo
+coverage/
