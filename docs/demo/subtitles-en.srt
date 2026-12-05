@@ -1,0 +1,39 @@
+1
+00:00:00,400 --> 00:00:07,500
+Welcome to the Celo Stablecoin Corridor Agent — ERC-8004 Agent #10220 for Track 1.
+
+2
+00:00:07,600 --> 00:00:14,700
+Live FX and CoinGecko pegs route 1,000 USD to GBP via Celo USDC (£770.28, 0.01% measured spot).
+
+3
+00:00:15,200 --> 00:00:22,500
+Side-by-side comparison across USDC (0.061%), cUSD (0.360%), and USDT (0.466%) with live Celo gas.
+
+4
+00:00:22,600 --> 00:00:29,600
+Guardrail: Wise GBP inbound MUST enter via Krak same-name UK FPS; Wirex direct GBP is rejected.
+
+5
+00:00:30,100 --> 00:00:37,200
+Switching to USD -> PHP: live FX routes Celo USDC to Maya at the 0.30% measured remittance cost.
+
+6
+00:00:37,300 --> 00:00:44,400
+Recipient receives ₱63,861.06 PHP in 10-30 min, saving ₱2,017.97 versus a 3.5% bank wire.
+
+7
+00:00:44,900 --> 00:00:52,000
+Pairs without empirical rails (e.g., EUR -> USD) clearly display ESTIMATED MODEL badges.
+
+8
+00:00:52,100 --> 00:00:59,300
+1,000 EUR settles via Celo USDC to $1,077.60 USD using live open.er-api.com FX and CoinGecko pegs.
+
+9
+00:00:59,800 --> 00:01:07,200
+On-Chain Identity verifies Agent #10220 on Celo Mainnet (42220) via read-only forno.celo.org RPC.
+
+10
+00:01:07,300 --> 00:01:14,600
+ownerOf(10220) matches 0xA8a8...6128, and both registration txs verify celo_ece06f6283ef attribution.
